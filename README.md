@@ -63,3 +63,27 @@ v = 60;         % UE Velocity (km/h)
 tau_exec = 4.0; % Structural execution delay (s)
 
 [TT_mu, TT_sigma, PPR, transition_times] = Predictive_AR1_RMa_14_5km(HOM, HOM2, TTT, TTT2, v, tau_exec);
+```
+### Key Outputs
+* `TT_mu_value` / `TT_sigma_value`: The Gaussian fitted mean and standard deviation of the transition time margin.
+* `PPR`: The aggregate signaling Ping-Pong Rate.
+* `transition_time_seconds`: The raw execution margin arrays utilized for Cumulative Distribution Function (CDF) generation.
+
+---
+
+## Citation
+
+If you utilize this simulation framework or find our architectural evaluations helpful in your own research, please consider citing our manuscript:
+
+```bibtex
+@article{modi2026delayaware,
+  title={Delay-Aware Predictive Vertical Handover for O-RAN Integrated TN-NTN Networks under 3GPP Inter-Cell Interference},
+  author={Modi, Tanmay and Giambene, Giovanni},
+  journal={IEEE Access},
+  year={2026}
+}
+```
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
