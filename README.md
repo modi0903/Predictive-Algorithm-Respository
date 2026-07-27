@@ -71,9 +71,13 @@ tau_exec = 4.0; % Structural execution delay (s)
 
 ---
 
-## Citation
+## Acknowledgments & Usage
 
-If you utilize this simulation framework or find our architectural evaluations helpful in your own research, please consider citing our manuscript:
+This codebase is provided for academic review, reproducibility, and community benchmarking purposes. 
+
+Portions of the architectural evaluations and research that informed this simulation framework are connected to the **EU GOVSATCOM** initiative. 
+
+If you utilize this simulation framework or find our evaluations helpful in your own research, please consider citing our manuscript:
 
 ```bibtex
 @article{modi2026delayaware,
@@ -83,7 +87,3 @@ If you utilize this simulation framework or find our architectural evaluations h
   year={2026}
 }
 ```
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
