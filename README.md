@@ -18,6 +18,8 @@ This simulator provides the environment to reproduce the findings of our manuscr
 
 ## Repository Architecture
 
+**Note on Reproducibility:** The `_14_5km` and `_NoiseOnly` script variants were exclusively utilized to generate the core figures, tables, and performance evaluations reported in the manuscript. All other topologies (3km, 4.5km, and MIMO variants) are included purely as supplementary configurations for extended community testing.
+
 The simulation scripts are categorized into four primary evaluation branches to facilitate peer review and community benchmarking.
 
 ### 1. Proposed AR(1) Predictive Frameworks
