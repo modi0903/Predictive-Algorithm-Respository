@@ -64,13 +64,13 @@ TTT2 = 5000;    % Backward Time-to-Trigger (ms)
 v = 60;         % UE Velocity (km/h)
 tau_exec = 4.0; % Structural execution delay (s)
 
-[TT_mu, TT_sigma, PPR, transition_times] = Predictive_AR1_RMa_14_5km(HOM, HOM2, TTT, TTT2, v, tau_exec);
+[TT_mu_value, TT_sigma_value, PPR, transition_time_seconds] = Predictive_AR1_RMa_14_5km(HOM, HOM2, TTT, TTT2, v, tau_exec);
 ```
+
 ### Key Outputs
 * `TT_mu_value` / `TT_sigma_value`: The Gaussian fitted mean and standard deviation of the transition time margin.
 * `PPR`: The aggregate signaling Ping-Pong Rate.
 * `transition_time_seconds`: The raw execution margin arrays utilized for Cumulative Distribution Function (CDF) generation.
-
 ---
 
 ## Acknowledgments & Usage
