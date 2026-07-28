@@ -77,7 +77,7 @@ tau_exec = 4.0; % Structural execution delay (s)
 
 This codebase is provided for academic review, reproducibility, and community benchmarking purposes. 
 
-Portions of the architectural evaluations and research that informed this simulation framework are connected to the **EU GOVSATCOM** initiative. 
+The strict QoS reliability constraints and signaling benchmarks utilized for system evaluation in this repository are drawn directly from the **EU GOVSATCOM** mission-critical architecture requirements. 
 
 If you utilize this simulation framework or find our evaluations helpful in your own research, please consider citing our manuscript:
 
