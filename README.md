@@ -12,7 +12,7 @@ This simulator provides the environment to reproduce the findings of our manuscr
 * **3GPP-Calibrated RMa Interference Modeling:** Accurately simulates the dynamic spatial bottlenecks introduced by adjacent macro-cells.
 * **Filter-Based and AR(1) Channel Tracking:** Implements L3 filtering alongside a computationally efficient Minimum Mean Square Error (MMSE) AR(1) forecaster.
 * **Degradation-Aware Adaptive TTT Logic:** Dynamically scales the Time-to-Trigger (TTT) hysteresis based on the projected degradation slope to secure multi-second execution windows without inflating Ping-Pong Rates (PPR).
-* **Dirichlet Kernel MIMO Extensions:** Advanced scripts incorporating 8x8 Uniform Planar Array (UPA) beamforming and spatial tracking.
+* **Supplementary MIMO Formulations:** Exploratory scripts incorporating 8x8 Uniform Planar Array (UPA) beamforming, provided for extended baseline testing beyond the abstracted 3GPP sector models utilized in the core manuscript.
 
 ---
 
