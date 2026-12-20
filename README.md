@@ -1,91 +1,42 @@
 # Delay-Aware Predictive Vertical Handover for O-RAN Integrated TN-NTN Networks
 
-This repository contains the complete, parameterized MATLAB simulation framework for evaluating Terrestrial to Non-Terrestrial Network (TN-NTN) Vertical Handovers (VHO). The codebase is specifically designed to model uncoordinated macro-cell interference under 3GPP Rural Macro (RMa) topologies and evaluate the proposed Delay-Aware Predictive Mobility framework executing as an O-RAN Near-RT RIC xApp.
+> **Status (December 2026): early prototype code.** The scripts in this repository predate the current version of the manuscript, which is in preparation with Prof. Giovanni Giambene (University of Siena) and has not been submitted or published. They do not reproduce the results of the current manuscript. The consolidated simulator used for the manuscript will be released here when the paper is submitted.
 
----
+This repository holds the first MATLAB prototypes of a simulator for vertical handover (VHO) from a terrestrial 5G cell (TN) to a GEO satellite link (NTN). The UE leaves the coverage of its serving cell in a 3GPP Rural Macro (RMa) deployment with co-channel interference from neighbouring cells, and a reactive handover rule is compared with a predictive one that adapts the time-to-trigger (TTT) to the expected degradation of the terrestrial SINR.
 
-## Overview
+## Known limitations of these scripts
 
-Routing traffic from a fading terrestrial cell edge to a Geostationary (GEO) satellite introduces severe asymmetric propagation delays. Under realistic dense interference, traditional reactive handover triggers (3GPP A3 events) inherently fail due to massive execution margin compression. 
+- The `Predictive_AR1_*` scripts do **not** implement the AR(1) shadowing forecast described in the manuscript. They extrapolate the slope of the L3-filtered SINR over a 1.5 s window and use the projected degradation to scale the TTT. The manuscript's predictor forecasts the shadow fading of each link with an AR(1) model and was written after these scripts.
+- The interferer geometry, transmit-power calibration, handover execution-time model, outage definition and ping-pong metric used here have all been revised since, so the numbers these scripts produce differ from those in the manuscript.
+- The prototypes describe the predictor as an O-RAN Near-RT RIC xApp. In the current manuscript the prediction and the VHO decision run at the UE-side SGW-C, and O-RAN only provides supporting network information.
 
-This simulator provides the environment to reproduce the findings of our manuscript, offering:
-* **3GPP-Calibrated RMa Interference Modeling:** Accurately simulates the dynamic spatial bottlenecks introduced by adjacent macro-cells.
-* **Filter-Based and AR(1) Channel Tracking:** Implements L3 filtering alongside a computationally efficient Minimum Mean Square Error (MMSE) AR(1) forecaster.
-* **Degradation-Aware Adaptive TTT Logic:** Dynamically scales the Time-to-Trigger (TTT) hysteresis based on the projected degradation slope to secure multi-second execution windows without inflating Ping-Pong Rates (PPR).
-* **Supplementary MIMO Formulations:** Exploratory scripts incorporating 8x8 Uniform Planar Array (UPA) beamforming, provided for extended baseline testing beyond the abstracted 3GPP sector models utilized in the core manuscript.
+## Files
 
----
+| File | Content |
+|---|---|
+| `Predictive_AR1_RMa_14_5km.m` | Predictive prototype (slope-based TTT adaptation), 14.5 km ISD, 4 interferers |
+| `Predictive_AR1_RMa_3km.m` | Same, 3 km ISD, 6 interferers |
+| `Predictive_AR1_NoiseOnly.m` | Same, without interference |
+| `Legacy_3GPP_RMa_14_5km.m` | Reactive baseline, 14.5 km ISD |
+| `Legacy_3GPP_RMa_4_5km.m` | Reactive baseline, 4.5 km ISD |
+| `Legacy_3GPP_RMa_3km_Extract.m` | Reactive baseline, 3 km ISD, with SINR extraction at the decision instant |
+| `Legacy_3GPP_NoiseOnly.m` | Reactive baseline without interference |
+| `Legacy_3GPP_MIMO_DynamicSweep.m` | Exploratory: 8x8 UPA interferers with beams sweeping across their sectors |
+| `Legacy_3GPP_MIMO_FixedWeights.m` | Exploratory: 8x8 UPA interferers with fixed beams |
+| `CorrelatedShodowing4FUNn_baseline.m` | Reference code of the earlier EuCNC'25 study by G. Giambene (correlated shadowing traces after Kim and Han, 2002), used for cross-checks |
 
-## Repository Architecture
+## Usage
 
-**Note on Reproducibility:** The `_14_5km` and `_NoiseOnly` script variants were exclusively utilized to generate the core figures, tables, and performance evaluations reported in the manuscript. All other topologies (3km, 4.5km, and MIMO variants) are included purely as supplementary configurations for extended community testing.
+Each script is a MATLAB function (R2021a or newer, no toolboxes needed). Example:
 
-The simulation scripts are categorized into four primary evaluation branches to facilitate peer review and community benchmarking.
-
-### 1. Proposed AR(1) Predictive Frameworks
-These scripts execute the core predictive xApp logic, featuring deterministic geometry precomputation, spatial gradient tracking, and adaptive TTT scaling.
-* `Predictive_AR1_RMa_14_5km.m`: Evaluates the AR(1) predictor over the expanded 14.5 km RMa deployment with 4 uncoordinated interferers.
-* `Predictive_AR1_RMa_3km.m`: Adapts the predictive framework for a denser 3 km Inter-Site Distance (ISD) featuring 6 interferers and a horizon-aware forecast clamp.
-
-### 2. Legacy 3GPP Baselines (Reactive Mobility)
-Standard reactive mobility implementations utilized to benchmark execution margin failures.
-* `Legacy_3GPP_RMa_14_5km.m`: The primary reactive baseline evaluated at the 14.5 km ISD without predictive logic.
-* `Legacy_3GPP_RMa_4_5km.m`: A reactive baseline variant evaluating intermediate spatial decorrelation at a 4.5 km ISD.
-* `Legacy_3GPP_RMa_3km_Extract.m`: Evaluates the 3 km dense deployment while extracting exact SINR state vectors at the precise execution point.
-
-### 3. Advanced MIMO Formulations
-Extensions of the legacy baseline that replace generic sector abstraction with explicit multi-antenna array factor calculations.
-* `Legacy_3GPP_MIMO_DynamicSweep.m`: Implements an 8x8 UPA where interfering gNBs dynamically sweep beams toward randomized user coordinates within their sectors.
-* `Legacy_3GPP_MIMO_FixedWeights.m`: Implements the 8x8 UPA utilizing static interference weights pointing at specific boresight azimuths.
-
-### 4. Idealized Benchmarks (Ablation Studies)
-Simulations stripping away macroscopic interference to evaluate pure thermal-noise-limited channel bounds (utilized for Figure 1 ablation analysis).
-* `Predictive_AR1_NoiseOnly.m`: The proposed predictive framework evaluated without macro-cell interference.
-* `Legacy_3GPP_NoiseOnly.m`: The standard reactive protocol evaluated under idealized noise-limited conditions.
-
----
-
-## Prerequisites and Usage
-
-### Requirements
-* **MATLAB** (R2021a or newer recommended).
-* No additional specialized toolboxes are required; all spatial fading, filtering, and statistical fitting functions are built utilizing core MATLAB mathematical libraries.
-
-### Execution
-Each file is architected as a standalone, parameterized function. To execute a simulation, call the specific function passing the required hysteresis boundaries and vehicular kinematics. 
-
-**Example Call:**
 ```matlab
-% Evaluate the 14.5 km AR(1) Predictor at 60 km/h with a 4.0s execution delay target
-HOM = 9.3;      % Forward Handover Margin (dB)
-HOM2 = 5.8;     % Backward Handover Margin (dB)
-TTT = 2500;     % Forward Time-to-Trigger (ms)
-TTT2 = 5000;    % Backward Time-to-Trigger (ms)
-v = 60;         % UE Velocity (km/h)
-tau_exec = 4.0; % Structural execution delay (s)
-
-[TT_mu_value, TT_sigma_value, PPR, transition_time_seconds] = Predictive_AR1_RMa_14_5km(HOM, HOM2, TTT, TTT2, v, tau_exec);
+HOM = 9.3;  HOM2 = 5.8;     % forward / backward handover margins (dB)
+TTT = 2500; TTT2 = 5000;    % forward / backward time-to-trigger (ms)
+v = 60;                     % UE speed (km/h)
+tau_exec = 4.0;             % prediction horizon (s)
+[TT_mu, TT_sigma, PPR, TT] = Predictive_AR1_RMa_14_5km(HOM, HOM2, TTT, TTT2, v, tau_exec);
 ```
 
-### Key Outputs
-* `TT_mu_value` / `TT_sigma_value`: The Gaussian fitted mean and standard deviation of the transition time margin.
-* `PPR`: The aggregate signaling Ping-Pong Rate.
-* `transition_time_seconds`: The raw execution margin arrays utilized for Cumulative Distribution Function (CDF) generation.
----
+## Citation
 
-## Acknowledgments & Usage
-
-This codebase is provided for academic review, reproducibility, and community benchmarking purposes. 
-
-The strict QoS reliability constraints and signaling benchmarks utilized for system evaluation in this repository are drawn directly from the **EU GOVSATCOM** mission-critical architecture requirements. 
-
-If you utilize this simulation framework or find our evaluations helpful in your own research, please consider citing our manuscript:
-
-```bibtex
-@article{modi2026delayaware,
-  title={Delay-Aware Predictive Vertical Handover for O-RAN Integrated TN-NTN Networks under 3GPP Inter-Cell Interference},
-  author={Modi, Tanmay and Giambene, Giovanni},
-  journal={IEEE Access},
-  year={2026}
-}
-```
+Citation details will be added here once the paper is published. Until then, please contact the authors before using or citing results obtained with this code.
