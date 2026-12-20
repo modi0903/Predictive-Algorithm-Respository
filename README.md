@@ -23,7 +23,11 @@ This repository holds the first MATLAB prototypes of a simulator for vertical ha
 | `Legacy_3GPP_NoiseOnly.m` | Reactive baseline without interference |
 | `Legacy_3GPP_MIMO_DynamicSweep.m` | Exploratory: 8x8 UPA interferers with beams sweeping across their sectors |
 | `Legacy_3GPP_MIMO_FixedWeights.m` | Exploratory: 8x8 UPA interferers with fixed beams |
-| `CorrelatedShodowing4FUNn_baseline.m` | Reference code of the earlier EuCNC'25 study by G. Giambene (correlated shadowing traces after Kim and Han, 2002), used for cross-checks |
+| `CorrelatedShodowing4FUNn_baseline.m` | Reference code of the earlier EuCNC'25 study (correlated shadowing traces after Kim and Han, 2002), shared by its authors and used here only for cross-checks; see the credit note below |
+
+## Credit
+
+`CorrelatedShodowing4FUNn_baseline.m` comes from the work behind G. Giambene, S. Nasirian, M. H. Nguyen, S. Barrachina-Muñoz and J. Mangues-Bafalluy, "Vertical Handover Scheme Evaluation for GOVSATCOM Systems," EuCNC/6G Summit 2025, pp. 482-487, doi:10.1109/EuCNC/6GSummit63408.2025.11037172. It is not part of this project's own code; please cite that paper if you use it.
 
 ## Usage
 
